@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { HomeWork } from "@/components/home-work";
+import { ArrowUpRight } from "@/components/icons";
 import { ExperimentList } from "@/components/experiment-list";
 import { HubGrid } from "@/components/hub-grid";
 import { Section } from "@/components/section";
@@ -30,12 +31,13 @@ export default function HomePage() {
           <HomeWork />
           {github && (
             <a
-              href={`${github.href}?tab=repositories`}
+              href={github.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="mx-auto flex min-h-11 w-fit items-center text-[15px] text-ink-2 underline decoration-1 underline-offset-4 transition-colors hover:text-accent focus-visible:text-accent"
+              className="more-github mx-auto flex min-h-11 w-fit items-center gap-1.5 text-[15px] font-semibold text-accent hover:text-accent-deep focus-visible:text-accent-deep"
             >
-              More on GitHub
+              <span className="underline decoration-1 underline-offset-4">More on GitHub</span>
+              <ArrowUpRight className="size-4.5" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
