@@ -1,10 +1,8 @@
 import type { CSSProperties } from "react";
-import { hero, identity, links } from "@/data/personal";
+import { hero, identity } from "@/data/personal";
 import { CommandDeck } from "./command-deck";
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight, CalendarIcon } from "./icons";
 import { LinkStrip } from "./link-strip";
-
-const email = links.find((link) => link.kind === "email");
 
 export function Hero() {
   return (
@@ -35,15 +33,23 @@ export function Hero() {
               ) : null}
             </h1>
             <p className="intro-copy">{hero.intro}</p>
-            {email ? (
-              <a href={email.href} target="_blank" rel="noreferrer noopener" className="group intro-status">
+            <div className="mt-5.5 flex flex-wrap items-center gap-3 sm:gap-x-5">
+              <a
+                href={hero.booking.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-3 text-sm font-semibold text-paper hover:bg-accent sm:gap-2.5 sm:px-4.5"
+              >
+                <CalendarIcon className="size-4.5" />
+                {hero.booking.label}
+                <span className="sr-only"> — {hero.booking.description} (opens in a new tab)</span>
+                <ArrowUpRight />
+              </a>
+              <p className="inline-flex items-center gap-2 text-[13px] text-ink-3 sm:gap-2.5">
                 <span className="pulse size-1.5 shrink-0 rounded-full bg-accent" />
                 {hero.status}
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            ) : (
-              <p className="intro-status">{hero.status}</p>
-            )}
+              </p>
+            </div>
           </div>
           <dl className="intro-now">
             {hero.now.map((row) => (

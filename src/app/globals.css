@@ -1356,8 +1356,6 @@
   .home-intro { padding-block: clamp(42px, 6vw, 76px) 28px; }
   .intro-grid { display: grid; gap: 30px; margin-top: 24px; }
   .intro-copy { max-width: 48ch; margin-top: 26px; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.65; color: var(--color-ink-2); }
-  .intro-status { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-size: 13px; color: var(--color-ink-3); }
-  .intro-status:hover { color: var(--color-accent); }
   .intro-now { align-self: start; }
   .intro-links { margin-top: 24px; }
   .editorial-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--color-accent); font-size: 14px; font-weight: 500; }

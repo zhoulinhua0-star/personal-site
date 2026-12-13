@@ -140,7 +140,11 @@ export const hero = {
   /** One or two short paragraphs under the Now block. Keep the hero uncrowded. */
   intro:
     "Software engineering, AI and agent systems, developer tools, and product engineering. I like the part where an idea becomes something you can actually open and use.",
-  /** Small technical marker rendered next to the hero's system readout. */
+  booking: {
+    label: "Talk to me",
+    description: "Book a 30-minute Google Meet",
+    href: "https://calendar.app.google/VqJ5ZDUAfFGhMwF26",
+  },
   status: "Open to interesting work",
 } as const;
 
