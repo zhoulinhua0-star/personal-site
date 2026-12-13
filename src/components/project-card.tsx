@@ -21,8 +21,9 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
   return (
     <article
       id={project.slug}
-      /* The first row sits directly under the section rule, so it needs no rule of its own. */
-      className={`project ${preview ? "" : "reveal"} ${index > 0 ? "border-t border-line pt-[clamp(28px,4vw,48px)]" : ""}`}
+      /* The first row sits directly under the section rule, so it needs no rule of its own.
+         It is also on screen at load (the page's LCP), so it skips the reveal fade. */
+      className={`project ${preview || index === 0 ? "" : "reveal"} ${index > 0 ? "border-t border-line pt-[clamp(28px,4vw,48px)]" : ""}`}
     >
       {/* Explicit fractions rather than a 12-column grid: at this column width a
           12-track grid is mostly gutter, and the screenshot needs the room.

@@ -158,11 +158,11 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/projects/repday/main.png",
+        src: "/projects/repday/main.webp",
         alt: "Three RepDay screens: the day's workout with set progress, the analytics view, and the weekly workout plan",
       },
       {
-        src: "/projects/repday/secondary.png",
+        src: "/projects/repday/secondary.webp",
         alt: "Two more RepDay screens: freestyle training by muscle group, and the personal stats and level view",
       },
     ],
