@@ -52,6 +52,9 @@
   /* — Marker (highlighter yellow — background swipe only, never text) */
   --color-marker: #ffd64a;
 
+  /* — Scrim (modal backdrop) ———————————————————————————————————— */
+  --color-scrim: rgb(15 16 14 / 0.42);
+
   /* — Grid (engineering graph-paper ruling) ———————————————————— */
   --color-grid: rgb(26 22 10 / 0.018);
 
@@ -1640,7 +1643,7 @@
   .booking-dialog > div { max-height: inherit; height: 100%; }
 
   .booking-dialog::backdrop {
-    background: rgb(15 16 14 / 0.42);
+    background: var(--color-scrim);
     backdrop-filter: blur(5px);
   }
 
@@ -1649,7 +1652,8 @@
     background: linear-gradient(var(--color-marker) 0 0) right 93% / 47% 0.18em no-repeat;
   }
 
-  html:has(.booking-dialog[open]) { overflow: hidden; }
+  /* Keep the gutter so hiding the scrollbar does not shift the page sideways. */
+  html:has(.booking-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
   @media (max-width: 639px), (max-height: 540px) {
     .booking-dialog {

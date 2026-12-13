@@ -2,7 +2,7 @@
 
 import { useRef, useState, type MouseEvent } from "react";
 import type { hero } from "@/data/personal";
-import { BookingPicker } from "./booking-picker";
+import { BookingPicker, gmailCompose } from "./booking-picker";
 import { ArrowUpRight, CalendarIcon, LinkIcon } from "./icons";
 
 type BookingProps = {
@@ -12,6 +12,7 @@ type BookingProps = {
 
 export function BookingDialog({ booking, email }: BookingProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const pressedBackdrop = useRef(false);
   const [openedAt, setOpenedAt] = useState<Date | null>(null);
 
   // Keep the public link usable before hydration and for modified clicks.
@@ -52,8 +53,11 @@ export function BookingDialog({ booking, email }: BookingProps) {
         aria-labelledby="booking-title"
         className="booking-dialog"
         onClose={() => setOpenedAt(null)}
+        // Close on a backdrop click only when the press also started there, so a
+        // text selection dragged out of the panel does not dismiss it.
+        onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget; }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+          if (pressedBackdrop.current && event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
         <div className="flex flex-col">
@@ -91,7 +95,7 @@ export function BookingDialog({ booking, email }: BookingProps) {
               </a>
             </p>
             {email && (
-              <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2 text-ink-2 hover:text-accent">
+              <a href={gmailCompose(email, "Google Meet request")} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 text-ink-2 hover:text-accent">
                 <LinkIcon kind="email" /> Email me
               </a>
             )}

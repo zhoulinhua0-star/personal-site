@@ -148,6 +148,8 @@ export const hero = {
     href: "https://calendar.app.google/VqJ5ZDUAfFGhMwF26",
     // Usual weekday hours for planning. Google checks actual availability.
     hours: { zone: "America/New_York", start: 9, end: 17, minutes: 30 },
+    // Keep in step with the booking page's "Maximum booking window" setting.
+    daysAhead: 60,
   },
   status: "Open to interesting work",
 } as const;

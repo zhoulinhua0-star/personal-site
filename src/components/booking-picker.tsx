@@ -5,13 +5,22 @@ import { ArrowUpRight } from "./icons";
 type Booking = typeof hero.booking;
 type PickerProps = { booking: Booking; email?: string; now: Date };
 
+/** Gmail's compose window, the site's convention instead of mailto: (see the email link in src/data/personal.ts). */
+export function gmailCompose(to: string, subject: string, body?: string) {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to, su: subject });
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params}`;
+}
+
+const msPerDay = 24 * 60 * 60 * 1000;
+
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const months = new Intl.DateTimeFormat("en-US", { month: "long" });
 const dates = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
 
 // Group Linhua's regular hours by the visitor's local date. Include the
 // adjacent days because a meeting may cross midnight in either direction.
-function monthTimes(month: Date, now: Date, hours: Booking["hours"]) {
+function monthTimes(month: Date, now: Date, last: Date, hours: Booking["hours"]) {
   const easternHour = new Intl.DateTimeFormat("en-US", {
     timeZone: hours.zone, hour: "numeric", hourCycle: "h23",
   });
@@ -29,21 +38,25 @@ function monthTimes(month: Date, now: Date, hours: Booking["hours"]) {
     const offset = 12 - Number(easternHour.format(noon));
     for (let minute = hours.start * 60; minute < hours.end * 60; minute += hours.minutes) {
       const time = new Date(Date.UTC(year, index, day, offset, minute));
-      if (time > now && time.getMonth() === index) days[time.getDate() - 1].times.push(time);
+      if (time > now && time <= last && time.getMonth() === index) days[time.getDate() - 1].times.push(time);
     }
   }
   return days;
 }
 
-export function BookingPicker({ booking, email, now }: PickerProps) {
+export function BookingPicker({ booking, email, now: openedAt }: PickerProps) {
   const timePanel = useRef<HTMLDivElement>(null);
+  const [now, setNow] = useState(openedAt);
   const [page, setPage] = useState(0);
   const [day, setDay] = useState<number>();
   const [slot, setSlot] = useState<Date>();
   const [use24, setUse24] = useState(false);
+  // The booking page refuses anything past its window, so never offer it here.
+  const last = useMemo(() => new Date(openedAt.getTime() + booking.daysAhead * msPerDay), [openedAt, booking.daysAhead]);
   const days = useMemo(() => monthTimes(
-    new Date(now.getFullYear(), now.getMonth() + page, 1), now, booking.hours,
-  ), [booking.hours, page, now]);
+    new Date(now.getFullYear(), now.getMonth() + page, 1), now, last, booking.hours,
+  ), [booking.hours, page, now, last]);
+  const lastPage = (last.getFullYear() - now.getFullYear()) * 12 + last.getMonth() - now.getMonth();
   const start = days[0].date;
   const selected = day ? days[day - 1] : days.find((item) => item.times.length);
   const clock = new Intl.DateTimeFormat("en-US", {
@@ -51,6 +64,12 @@ export function BookingPicker({ booking, email, now }: PickerProps) {
   });
   const zone = clock.resolvedOptions().timeZone.replaceAll("_", " ");
   const preference = slot && `${dates.format(slot)} at ${clock.format(slot)} (${zone})`;
+
+  // The control that was clicked unmounts, so keep focus inside the panel.
+  function focusTimes() {
+    timePanel.current?.focus({ preventScroll: true });
+    timePanel.current?.scrollIntoView({ block: "nearest" });
+  }
 
   function changeMonth(delta: number) {
     setPage(page + delta);
@@ -70,7 +89,7 @@ export function BookingPicker({ booking, email, now }: PickerProps) {
               {months.format(start)} <span className="font-normal text-ink-3">{start.getFullYear()}</span>
             </h3>
             {[-1, 1].map((delta) => (
-              <button key={delta} type="button" disabled={page + delta < 0}
+              <button key={delta} type="button" disabled={page + delta < 0 || page + delta > lastPage}
                 className="grid size-11 place-items-center rounded-sm enabled:hover:bg-paper-3 disabled:opacity-30"
                 aria-label={delta < 0 ? "Previous month" : "Next month"}
                 onClick={() => changeMonth(delta)}>
@@ -106,9 +125,9 @@ export function BookingPicker({ booking, email, now }: PickerProps) {
               ))}
             </div>
           </div>
-          {!selected ? (
-            <button type="button" className="text-sm text-accent" onClick={() => changeMonth(1)}>Show next month →</button>
-          ) : slot ? (
+          {!selected && page < lastPage ? (
+            <button type="button" className="text-sm text-accent" onClick={() => { changeMonth(1); focusTimes(); }}>Show next month →</button>
+          ) : !selected ? null : slot ? (
             <div className="space-y-3 text-sm">
               <p className="font-semibold">{preference}</p>
               <p className="text-ink-2">Choose this time again on Google Calendar if it’s available.</p>
@@ -118,20 +137,27 @@ export function BookingPicker({ booking, email, now }: PickerProps) {
               </a>
               {email && (
                 <a className="block text-center text-accent hover:underline"
-                  href={`mailto:${email}?subject=${encodeURIComponent("Google Meet request")}&body=${encodeURIComponent("Hi Linhua,\n\nWould " + preference + " work for a Google Meet?")}`}>
+                  href={gmailCompose(email, "Google Meet request", `Hi Linhua,\n\nWould ${preference} work for a Google Meet?`)}
+                  target="_blank" rel="noreferrer noopener">
                   Request this time by email
                 </a>
               )}
-              <button type="button" className="min-h-11 w-full underline underline-offset-4" onClick={() => setSlot(undefined)}>Change time</button>
+              <button type="button" className="min-h-11 w-full underline underline-offset-4" onClick={() => { setSlot(undefined); focusTimes(); }}>Change time</button>
             </div>
           ) : (
             <div key={selected.date.getTime()} className="picker-list">
               {selected.times.map((time) => (
                 <button key={time.getTime()} type="button" className="min-h-11 rounded-sm border border-line-2 text-sm font-medium hover:border-ink hover:bg-paper-3"
                   onClick={() => {
-                    setSlot(time);
-                    timePanel.current?.focus({ preventScroll: true });
-                    timePanel.current?.scrollIntoView({ block: "nearest" });
+                    // The dialog may have been open long enough for this time to pass.
+                    const current = new Date();
+                    if (time <= current) {
+                      setNow(current);
+                      setDay(undefined);
+                    } else {
+                      setSlot(time);
+                    }
+                    focusTimes();
                   }}>
                   {clock.format(time)}
                 </button>
