@@ -13,7 +13,7 @@ export function LinkStrip({ className = "" }: { className?: string }) {
           <li key={link.kind}>
             <a
               href={link.href}
-              className="strip-cell group flex h-11 items-center gap-2.5 text-[13px] font-medium text-ink-2 transition-colors duration-300 hover:text-ink focus-visible:text-ink"
+              className="strip-cell group flex h-11 items-center gap-2.5 text-ui font-medium text-ink-2 transition-colors duration-300 hover:text-ink focus-visible:text-ink"
               {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
             >
               <LinkIcon

@@ -41,7 +41,7 @@ export default function ResumePage() {
           <a
             href={resume.file}
             {...openInNewTab}
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-medium text-paper transition-colors duration-300 hover:bg-accent-deep"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-ui font-medium text-paper transition-colors duration-300 hover:bg-accent-deep"
           >
             Open the PDF
             <ArrowUpRight className="text-paper/70 transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper" />
@@ -51,7 +51,7 @@ export default function ResumePage() {
           <a
             href={resume.file}
             download={resume.downloadAs}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-2 bg-paper-2 px-5 text-[13px] font-medium text-ink-2 transition-colors duration-300 hover:border-ink hover:text-ink focus-visible:border-ink"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-line-2 bg-paper-2 px-5 text-ui font-medium text-ink-2 transition-colors duration-300 hover:border-ink hover:text-ink focus-visible:border-ink"
           >
             <svg
               width="16"
@@ -89,7 +89,7 @@ export default function ResumePage() {
         >
           <span className="relative z-[1]">
             <span className="subheading block">Read it here</span>
-            <span className="mt-2 block max-w-[34ch] text-[14px] leading-[1.55] text-ink-2">
+            <span className="mt-2 block max-w-[34ch] text-body-xs leading-body text-ink-2">
               Opens the PDF in your reader, where it pinches, scrolls and shares
               like any other document.
             </span>
@@ -126,7 +126,7 @@ export default function ResumePage() {
                 <a
                   href={resume.file}
                   {...openInNewTab}
-                  className="group inline-flex items-center gap-2 text-[14px] font-medium text-accent"
+                  className="group inline-flex items-center gap-2 text-body-xs font-medium text-accent"
                 >
                   <span className="link-underline">Open it in a new tab</span>
                   <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

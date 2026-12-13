@@ -36,7 +36,7 @@ export default function AboutPage() {
                 className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-t border-line py-4 last:border-b"
               >
                 <dt className="label pt-0.5">{fact.label}</dt>
-                <dd className="text-[14px] leading-[1.5] text-ink-2">{fact.value}</dd>
+                <dd className="text-body-xs leading-[1.5] text-ink-2">{fact.value}</dd>
               </div>
             ))}
           </dl>

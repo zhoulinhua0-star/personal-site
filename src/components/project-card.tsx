@@ -60,7 +60,7 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
             {project.title}
           </Heading>
 
-          <p className={`lead mt-4 ${shots.length ? "max-w-[46ch]" : "max-w-[68ch]"}`}>
+          <p className={`lead mt-4 ${shots.length ? "max-w-lead" : "max-w-[68ch]"}`}>
             {preview ? (project.summary ?? project.description) : project.description}
           </p>
 
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
             {preview ? <Link href={`/projects/#${project.slug}`} className="editorial-link">Inside the project <span aria-hidden="true">→</span></Link> : null}
             {project.liveUrl ? (
               <a
-                className="group inline-flex items-center gap-2 text-[14px] font-medium text-accent"
+                className="group inline-flex items-center gap-2 text-body-xs font-medium text-accent"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer noopener"
@@ -103,7 +103,7 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
             ) : null}
             {project.demoUrl ? (
               <a
-                className="group inline-flex items-center gap-2 text-[14px] text-ink-2 hover:text-ink"
+                className="group inline-flex items-center gap-2 text-body-xs text-ink-2 hover:text-ink"
                 href={project.demoUrl}
                 target="_blank"
                 rel="noreferrer noopener"
@@ -115,7 +115,7 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
             ) : null}
             {project.githubUrl ? (
               <a
-                className="group inline-flex items-center gap-2 text-[14px] text-ink-2 hover:text-ink"
+                className="group inline-flex items-center gap-2 text-body-xs text-ink-2 hover:text-ink"
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer noopener"
