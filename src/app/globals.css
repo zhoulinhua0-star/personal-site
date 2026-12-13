@@ -350,6 +350,19 @@
     background-size: 100% 1px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .more-github {
+      transition: color 0.2s, transform 0.35s var(--ease-spring);
+    }
+
+    .more-github svg { transition: transform 0.35s var(--ease-spring); }
+    .more-github:focus-visible svg { transform: translate(2px, -2px); }
+    @media (hover: hover) {
+      .more-github:hover svg { transform: translate(2px, -2px); }
+    }
+    .more-github:active { transform: scale(0.96); transition-duration: 90ms; }
+  }
+
   /* — Numbered section header ——————————————————————————————————————— */
   .section-head {
     display: grid;
