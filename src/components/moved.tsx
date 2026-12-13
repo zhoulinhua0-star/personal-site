@@ -24,7 +24,7 @@ export function Moved({ to, name }: { to: string; name: string }) {
       <meta httpEquiv="refresh" content={`0; url=${to}`} />
       <main id="main" className="shell flex min-h-[60vh] flex-col justify-center py-24">
         <p className="label">Moved</p>
-        <p className="lead mt-4 max-w-[46ch]">
+        <p className="lead mt-4 max-w-lead">
           This page is now at <code className="mono-xs">{to}</code>.
         </p>
         <Link

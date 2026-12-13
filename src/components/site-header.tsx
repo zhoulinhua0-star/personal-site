@@ -41,7 +41,7 @@ export function SiteHeader({ current }: { current?: string }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`nav-link text-[13px] hover:text-ink ${
+                      className={`nav-link text-ui hover:text-ink ${
                         active ? "text-ink" : "text-ink-2"
                       }`}
                     >
@@ -59,7 +59,7 @@ export function SiteHeader({ current }: { current?: string }) {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="GitHub — opens in a new tab"
-              className="group hidden items-center gap-1.5 rounded-full border border-line-2 bg-paper-2 py-1.5 pl-3.5 pr-3 text-[13px] font-medium text-ink-2 transition-colors duration-300 hover:border-ink hover:text-ink focus-visible:border-ink lg:inline-flex"
+              className="group hidden items-center gap-1.5 rounded-full border border-line-2 bg-paper-2 py-1.5 pl-3.5 pr-3 text-ui font-medium text-ink-2 transition-colors duration-300 hover:border-ink hover:text-ink focus-visible:border-ink lg:inline-flex"
             >
               GitHub
               <ArrowUpRight className="size-3.5 text-ink-4 transition-[transform,color] duration-300 group-hover:-translate-y-px group-hover:text-ink" />

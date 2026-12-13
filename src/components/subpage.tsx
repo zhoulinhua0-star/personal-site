@@ -41,7 +41,7 @@ export function Subpage({
 
       <Link
         href="/"
-        className="relative z-[1] inline-flex items-center gap-2 text-[13px] text-ink-2 transition-colors duration-300 hover:text-ink group"
+        className="relative z-[1] inline-flex items-center gap-2 text-ui text-ink-2 transition-colors duration-300 hover:text-ink group"
       >
         <span
           aria-hidden="true"
@@ -65,7 +65,7 @@ export function Subpage({
           </p>
           <h1 className="heading max-w-[18ch] text-balance">{title}</h1>
         </div>
-        {aside ? <p className="lead max-w-[46ch]">{aside}</p> : null}
+        {aside ? <p className="lead max-w-lead">{aside}</p> : null}
       </div>
 
       <div className="relative z-[1]">{children}</div>

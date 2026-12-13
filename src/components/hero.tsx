@@ -39,7 +39,7 @@ export function Hero() {
                 booking={hero.booking}
                 email={links.find((link) => link.kind === "email")?.handle}
               />
-              <p className="inline-flex items-center gap-2 text-[13px] text-ink-3 sm:gap-2.5">
+              <p className="inline-flex items-center gap-2 text-ui text-ink-3 sm:gap-2.5">
                 <span className="pulse size-1.5 shrink-0 rounded-full bg-accent" />
                 {hero.status}
               </p>
@@ -49,7 +49,7 @@ export function Hero() {
             {hero.now.map((row) => (
               <div key={row.label} className="border-t border-line py-4">
                 <dt className="label mb-2">{row.label}</dt>
-                <dd className="text-[14px] leading-relaxed text-ink-2">
+                <dd className="text-body-xs leading-relaxed text-ink-2">
                   {row.href ? (
                     <a href={row.href} target="_blank" rel="noreferrer noopener" className="text-ink hover:text-accent">
                       <span className="link-underline">{row.value}</span>

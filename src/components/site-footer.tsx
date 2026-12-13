@@ -13,7 +13,7 @@ export function SiteFooter() {
           © {identity.year} {identity.name}
           {identity.nameAlt ? <span className="ml-2 text-ink-4">{identity.nameAlt}</span> : null}
         </p>
-        <p className="mono-xs max-w-[46ch] text-ink-4">{footer.note}</p>
+        <p className="mono-xs max-w-lead text-ink-4">{footer.note}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {email ? (
             <a

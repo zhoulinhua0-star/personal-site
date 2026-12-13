@@ -30,7 +30,7 @@ export function ExperimentList({ limit }: { limit?: number } = {}) {
               {entry.placeholder ? <span className="chip chip-ghost">Placeholder</span> : null}
             </div>
 
-            <p className="max-w-reading text-[14px] leading-[1.55] text-ink-2">
+            <p className="max-w-reading text-body-xs leading-body text-ink-2">
               {entry.description}
               {entry.tech?.length ? (
                 <span className="mono-xs ml-2 text-ink-4">{entry.tech.join(" · ")}</span>

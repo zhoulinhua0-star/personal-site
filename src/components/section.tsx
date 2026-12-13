@@ -60,7 +60,7 @@ export function Section({
               </h2>
             ) : null}
           </div>
-          {aside ? <p className="lead max-w-[46ch]">{aside}</p> : null}
+          {aside ? <p className="lead max-w-lead">{aside}</p> : null}
         </div>
 
         <div className="relative z-[1]">{children}</div>

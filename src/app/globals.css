@@ -65,10 +65,18 @@
     Consolas, monospace;
   /* Secondary body copy: summaries and inline calls to action. */
   --text-body-sm: 15px;
+  /* Small body copy: card blurbs, fact values and inline links. */
+  --text-body-xs: 14px;
+  /* Interface text: nav, buttons, link strips and dialog meta. */
+  --text-ui: 13px;
+  /* Line height paired with --text-body-xs in short blurbs. */
+  --leading-body: 1.55;
 
   /* — Widths ——————————————————————————————————————————————————— */
   /* Line length for summaries beside media (narrower than --measure). */
   --container-reading: 52ch;
+  /* Line length for lead paragraphs and section asides. */
+  --container-lead: 46ch;
 
   /* — Radii ———————————————————————————————————————————————————— */
   --radius-xs: 4px;

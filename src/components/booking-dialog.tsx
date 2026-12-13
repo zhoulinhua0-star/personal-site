@@ -64,7 +64,7 @@ export function BookingDialog({ booking, email }: BookingProps) {
           <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-7 sm:py-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
               <h2 id="booking-title" className="subheading">{booking.title}</h2>
-              <p className="flex items-center gap-2 text-[13px] text-ink-2 sm:border-l sm:border-line-2 sm:pl-6">
+              <p className="flex items-center gap-2 text-ui text-ink-2 sm:border-l sm:border-line-2 sm:pl-6">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
                   <circle cx="8" cy="8" r="6.5" />
                   <path d="M8 4v4l2.5 1.5" strokeLinecap="round" />
@@ -86,7 +86,7 @@ export function BookingDialog({ booking, email }: BookingProps) {
 
           {openedAt && <BookingPicker booking={booking} email={email} now={openedAt} />}
 
-          <div className="flex flex-wrap items-center justify-between gap-x-3 px-4 py-1 text-[13px] sm:px-7 sm:py-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 px-4 py-1 text-ui sm:px-7 sm:py-2">
             <p>
               <span className="hidden text-ink-3 sm:inline">Want to book directly? </span>
               <a href={booking.href} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline">
