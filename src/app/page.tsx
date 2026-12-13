@@ -73,16 +73,17 @@ export default function HomePage() {
                   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
                 })}
               </time>
-              <h3 className="work-title text-balance">
-                <a className="work-link" href={article.href} target="_blank" rel="noopener noreferrer">
-                  {article.title}
-                  <span className="sr-only"> (opens on X in a new tab)</span>
-                </a>
-              </h3>
+              <h3 className="work-title text-balance">{article.title}</h3>
               <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{article.summary}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent" aria-hidden="true">
-                Read on X <ArrowUpRight className="work-arrow size-4" />
-              </span>
+              <a
+                className="work-link editorial-link mt-3 items-center font-semibold"
+                href={article.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read on X <ArrowUpRight />
+                <span className="sr-only"> — {article.title} (opens in a new tab)</span>
+              </a>
             </div>
           </article>
         </Section>
