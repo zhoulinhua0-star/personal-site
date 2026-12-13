@@ -22,7 +22,8 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
     <article
       id={project.slug}
       /* The first row sits directly under the section rule, so it needs no rule of its own.
-         It is also on screen at load (the page's LCP), so it skips the reveal fade. */
+         It also sits at or across the fold at load, where the scroll-driven fade
+         would leave its text part-transparent (it is the mobile LCP), so it skips the reveal. */
       className={`project ${preview || index === 0 ? "" : "reveal"} ${index > 0 ? "border-t border-line pt-[clamp(28px,4vw,48px)]" : ""}`}
     >
       {/* Explicit fractions rather than a 12-column grid: at this column width a
@@ -149,6 +150,8 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
                       width={1600}
                       height={1000}
                       sizes="(min-width: 1024px) 50vw, 92vw"
+                      /* The first row is in view at load, so its stack must not wait on lazy loading. */
+                      loading={index === 0 && !preview ? "eager" : undefined}
                     />
                   </div>
                 ))}
