@@ -1379,11 +1379,6 @@
   .editorial-home .section-head { margin-bottom: 36px; padding-bottom: 24px; }
   .editorial-home .section-head .heading { font-size: clamp(26px, 3.5vw, 36px); }
   .editorial-home .ghost-num-section { opacity: 0.35; }
-  .approach-excerpt { max-width: 64ch; font-size: clamp(17px, 2vw, 21px); line-height: 1.75; color: var(--color-ink-2); }
-  .home-index { margin-top: 36px; }
-  .home-index .cat-card { min-height: 0; padding: 20px; gap: 24px; background: var(--color-paper-2); border-color: var(--color-line-2); box-shadow: var(--shadow-card); }
-  .home-index .subheading { font-size: 20px; }
-  .home-index .ghost-num-card { opacity: 0.3; }
   .project-gallery { margin-top: 24px; border-top: 1px solid var(--color-line); }
   .project-gallery summary { padding-block: 14px; font-size: 13px; color: var(--color-accent); }
   .project-gallery summary:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -1765,7 +1760,6 @@
   --shadow-shot: 0 12px 30px rgb(0 0 0 / 0.3);
 }
 :root[data-theme="dark"] ::selection { color: #171918; }
-:root[data-theme="dark"] .home-index .cat-card { background: var(--color-paper-3); }
 :root[data-theme="dark"] .skip-link { color: var(--color-paper); }
 :root[data-theme="dark"] a.bg-ink:hover { background: var(--color-accent); }
 :root[data-theme="dark"] .nav-link::before { mix-blend-mode: normal; }

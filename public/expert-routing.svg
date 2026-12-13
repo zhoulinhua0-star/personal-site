@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350">
+  <defs>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#244fbe"/>
+      <stop offset="1" stop-color="#102963"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#a7c9ff" stroke-opacity=".17"/>
+    </pattern>
+    <pattern id="experts" x="280" y="47" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.6" fill="#bddeff" opacity=".55"/>
+    </pattern>
+    <g id="active">
+      <circle r="7" fill="#17357e" stroke="#ffe177" stroke-width=".8"/>
+      <circle r="4" fill="#ffe177"/>
+    </g>
+  </defs>
+  <path fill="url(#blue)" d="M0 0h560v350H0z"/>
+  <path fill="url(#grid)" d="M0 0h560v350H0z"/>
+  <rect x="280" y="47" width="256" height="256" fill="url(#experts)"/>
+  <g fill="none" stroke="#ffe177" stroke-width="1.6">
+    <path d="M61 175H145"/>
+    <path d="M145 175C205 175 196 71 336 71
+             M145 175C221 175 222 103 448 103
+             M145 175C214 175 221 135 304 135
+             M145 175C228 175 233 167 400 167
+             M145 175C226 175 224 199 496 199
+             M145 175C215 175 218 231 352 231
+             M145 175C214 175 202 263 416 263
+             M145 175C190 175 204 279 304 279"/>
+  </g>
+  <use href="#active" x="336" y="71"/>
+  <use href="#active" x="448" y="103"/>
+  <use href="#active" x="304" y="135"/>
+  <use href="#active" x="400" y="167"/>
+  <use href="#active" x="496" y="199"/>
+  <use href="#active" x="352" y="231"/>
+  <use href="#active" x="416" y="263"/>
+  <use href="#active" x="304" y="279"/>
+  <rect x="37" y="163" width="24" height="24" rx="5" fill="#ffe177"/>
+  <path d="M145 151l24 24-24 24-24-24z" fill="#1a4098" stroke="#fff" stroke-width="2"/>
+  <circle cx="145" cy="175" r="5" fill="#fff"/>
+  <g fill="#f5f8ff" font-family="monospace" font-size="14" letter-spacing="1">
+    <text x="26" y="36">FIG. 01 / EXPERT ROUTING</text>
+    <text x="49" y="220" text-anchor="middle">TOKEN</text>
+    <text x="145" y="220" text-anchor="middle">ROUTER</text>
+    <text x="530" y="329" text-anchor="end">EXPERTS</text>
+  </g>
+</svg>
