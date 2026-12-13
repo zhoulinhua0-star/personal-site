@@ -29,7 +29,7 @@ export function Moved({ to, name }: { to: string; name: string }) {
         </p>
         <Link
           href={to}
-          className="link-underline mt-6 inline-flex w-fit items-center gap-2 text-[15px] text-ink"
+          className="link-underline mt-6 inline-flex w-fit items-center gap-2 text-body-sm text-ink"
         >
           Continue to {name}
           <span aria-hidden="true">&rarr;</span>
