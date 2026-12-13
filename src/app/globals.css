@@ -47,6 +47,7 @@
   --color-accent: #1f57d6;
   --color-accent-deep: #163f9e;
   --color-accent-soft: #e7eeff;
+  --color-trail-tail: #6278e2;
 
   /* — Marker (highlighter yellow — background swipe only, never text) */
   --color-marker: #ffd64a;
@@ -1223,8 +1224,13 @@
     z-index: 89;
     pointer-events: none;
     color: var(--color-accent);
-    --trail-tail: color-mix(in srgb, currentColor 50%, #a599ed);
     stroke-linecap: round;
+  }
+
+  /* A modal dialog sits in the top layer, above any z-index; the trail would
+     only smear behind its backdrop, so hide it while the booking dialog is open. */
+  html:has(.booking-dialog[open]) .mouse-trail {
+    display: none;
   }
 
   .mouse-trail line {
@@ -1242,12 +1248,12 @@
       opacity: 0.9;
     }
     60% {
-      stroke: var(--trail-tail);
+      stroke: var(--color-trail-tail, currentColor);
       stroke-width: 1.2px;
       opacity: 0.38;
     }
     to {
-      stroke: var(--trail-tail);
+      stroke: var(--color-trail-tail, currentColor);
       stroke-width: 0.3px;
       opacity: 0;
     }
@@ -1660,6 +1666,7 @@
   --color-accent: #94b7ff;
   --color-accent-deep: #aac6ff;
   --color-accent-soft: #25334b;
+  --color-trail-tail: #9da8f6;
   --color-marker: #b99331;
   --color-grid: rgb(235 240 225 / 0.025);
   --shadow-card: 0 8px 24px rgb(0 0 0 / 0.2);
