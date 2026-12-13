@@ -142,8 +142,11 @@ export const hero = {
     "Software engineering, AI and agent systems, developer tools, and product engineering. I like the part where an idea becomes something you can actually open and use.",
   booking: {
     label: "Talk to me",
-    description: "Book a 30-minute Google Meet",
+    title: "Let’s talk.",
+    duration: "30 minutes",
+    location: "Google Meet",
     href: "https://calendar.app.google/VqJ5ZDUAfFGhMwF26",
+    embed: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3h3iRkH7hgaeZSKTXJiSZc4KUgoTOfTS7u6PhIoVgVrYrguaEjZQDY4Y47KHeuMnqjwwzwpbGX?gv=true",
   },
   status: "Open to interesting work",
 } as const;
