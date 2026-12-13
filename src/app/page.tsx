@@ -6,7 +6,9 @@ import { HubGrid } from "@/components/hub-grid";
 import { Section } from "@/components/section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { about, identity, site } from "@/data/personal";
+import { about, identity, links, site } from "@/data/personal";
+
+const github = links.find((link) => link.kind === "github");
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -24,8 +26,19 @@ export default function HomePage() {
       <SiteHeader current="/" />
       <main id="main" className="editorial-home">
         <Hero />
-        <Section id="selected-work" number="01" label="Selected work" title="Things I’ve built." aside={<Link className="editorial-link" href="/projects/">All projects <span aria-hidden="true">→</span></Link>}>
+        <Section id="selected-work" className={github ? "pb-4" : undefined} number="01" label="Selected work" title="Things I’ve built." aside={<Link className="editorial-link" href="/projects/">All projects <span aria-hidden="true">→</span></Link>}>
           <HomeWork />
+          {github && (
+            <a
+              href={`${github.href}?tab=repositories`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mx-auto flex min-h-11 w-fit items-center text-[15px] text-ink-2 underline decoration-1 underline-offset-4 transition-colors hover:text-accent focus-visible:text-accent"
+            >
+              More on GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </Section>
         <Section id="small-things" number="02" label="Experiments & open source" title="Small things, shared." aside={<Link className="editorial-link" href="/experiments/">All experiments <span aria-hidden="true">→</span></Link>}>
           <ExperimentList limit={3} />
