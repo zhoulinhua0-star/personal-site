@@ -2,6 +2,7 @@
 
 import { useRef, useState, type MouseEvent } from "react";
 import type { hero } from "@/data/personal";
+import { BookingPicker } from "./booking-picker";
 import { ArrowUpRight, CalendarIcon, LinkIcon } from "./icons";
 
 type BookingProps = {
@@ -11,7 +12,7 @@ type BookingProps = {
 
 export function BookingDialog({ booking, email }: BookingProps) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [calendar, setCalendar] = useState<"closed" | "loading" | "ready">("closed");
+  const [openedAt, setOpenedAt] = useState<Date | null>(null);
 
   // Keep the public link usable before hydration and for modified clicks.
   function openCalendar(event: MouseEvent<HTMLAnchorElement>) {
@@ -19,8 +20,16 @@ export function BookingDialog({ booking, email }: BookingProps) {
     if (!dialog.current?.showModal) return;
     event.preventDefault();
     dialog.current.showModal();
-    setCalendar("loading");
+    setOpenedAt(new Date());
   }
+
+  const face = (
+    <>
+      <CalendarIcon className="size-4.5" />
+      {booking.label}
+      <ArrowUpRight className="work-btn-arrow" />
+    </>
+  );
 
   return (
     <>
@@ -32,9 +41,9 @@ export function BookingDialog({ booking, email }: BookingProps) {
         onClick={openCalendar}
         className="work-btn booking-trigger gap-2 px-3 sm:gap-2.5 sm:px-4.5"
       >
-        <CalendarIcon className="size-4.5" />
-        {booking.label}
-        <ArrowUpRight className="work-btn-arrow" />
+        {face}
+        {/* Sweep the contrasting lettering and the marker across together. */}
+        <span className="booking-fill" aria-hidden="true">{face}</span>
         <span className="sr-only"> — {booking.duration} on {booking.location}</span>
       </a>
 
@@ -42,12 +51,12 @@ export function BookingDialog({ booking, email }: BookingProps) {
         ref={dialog}
         aria-labelledby="booking-title"
         className="booking-dialog"
-        onClose={() => setCalendar("closed")}
+        onClose={() => setOpenedAt(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
-        <div className="flex h-full flex-col">
+        <div className="flex flex-col">
           <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-7 sm:py-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
               <h2 id="booking-title" className="subheading">{booking.title}</h2>
@@ -71,25 +80,11 @@ export function BookingDialog({ booking, email }: BookingProps) {
             </button>
           </div>
 
-          <div className="relative min-h-0 flex-1 border-y border-line">
-            {calendar !== "closed" && (
-              <iframe
-                title="Available times and booking form"
-                src={booking.embed}
-                onLoad={() => setCalendar("ready")}
-                className="block size-full bg-white"
-              />
-            )}
-            {calendar === "loading" && (
-              <p role="status" className="pointer-events-none absolute inset-0 grid place-items-center bg-paper text-sm text-ink-2">
-                Loading available times…
-              </p>
-            )}
-          </div>
+          {openedAt && <BookingPicker booking={booking} email={email} now={openedAt} />}
 
           <div className="flex flex-wrap items-center justify-between gap-x-3 px-4 py-1 text-[13px] sm:px-7 sm:py-2">
             <p>
-              <span className="hidden text-ink-3 sm:inline">Calendar not loading? </span>
+              <span className="hidden text-ink-3 sm:inline">Want to book directly? </span>
               <a href={booking.href} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline">
                 Open booking page <ArrowUpRight />
                 <span className="sr-only">(opens in a new tab)</span>

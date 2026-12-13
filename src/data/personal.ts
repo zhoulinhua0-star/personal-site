@@ -146,7 +146,8 @@ export const hero = {
     duration: "30 minutes",
     location: "Google Meet",
     href: "https://calendar.app.google/VqJ5ZDUAfFGhMwF26",
-    embed: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3h3iRkH7hgaeZSKTXJiSZc4KUgoTOfTS7u6PhIoVgVrYrguaEjZQDY4Y47KHeuMnqjwwzwpbGX?gv=true",
+    // Usual weekday hours for planning. Google checks actual availability.
+    hours: { zone: "America/New_York", start: 9, end: 17, minutes: 30 },
   },
   status: "Open to interesting work",
 } as const;
