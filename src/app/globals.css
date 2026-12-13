@@ -1563,13 +1563,9 @@
   }
 
   /* Marker fill, run left to right like the nav swipe. */
-  .work-btn:not(.booking-trigger)::before {
+  .work-btn::before {
     content: "";
     z-index: -1;
-  }
-
-  .work-btn::before,
-  .booking-fill {
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -1593,8 +1589,7 @@
     box-shadow: var(--shadow-card);
   }
 
-  .work-btn:is(:hover, :focus-visible)::before,
-  .work-btn:is(:hover, :focus-visible) .booking-fill {
+  .work-btn:is(:hover, :focus-visible)::before {
     clip-path: inset(0 0 0 0 round var(--wipe-radius, 999px));
   }
 
@@ -1606,22 +1601,15 @@
     --wipe-radius: var(--radius-sm);
     height: 44px;
     border-radius: var(--wipe-radius);
-    border-color: var(--color-ink);
-    background: var(--color-ink);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
     color: var(--color-paper);
     font-size: 14px;
     font-weight: 600;
   }
 
-  .booking-fill {
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: inherit;
-    color: var(--color-ink);
-    pointer-events: none;
-  }
+  .booking-trigger::before { background: var(--color-accent-deep); }
+  .booking-trigger:is(:hover, :focus-visible) { border-color: var(--color-accent-deep); }
 
   .booking-dialog {
     width: min(64rem, 96vw);
@@ -1718,7 +1706,6 @@
 }
 
 :root[data-theme="dark"] .award-badge,
-:root[data-theme="dark"] .booking-fill,
 :root[data-theme="dark"] .work-btn:hover,
 :root[data-theme="dark"] .work-btn:focus-visible { color: var(--color-paper); }
 :root[data-theme="dark"] .work-shot::after { mix-blend-mode: normal; }

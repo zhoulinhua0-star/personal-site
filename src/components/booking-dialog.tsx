@@ -22,14 +22,6 @@ export function BookingDialog({ booking, email }: BookingProps) {
     setCalendar("loading");
   }
 
-  const face = (
-    <>
-      <CalendarIcon className="size-4.5" />
-      {booking.label}
-      <ArrowUpRight className="work-btn-arrow" />
-    </>
-  );
-
   return (
     <>
       <a
@@ -40,9 +32,9 @@ export function BookingDialog({ booking, email }: BookingProps) {
         onClick={openCalendar}
         className="work-btn booking-trigger gap-2 px-3 sm:gap-2.5 sm:px-4.5"
       >
-        {face}
-        {/* Sweep the contrasting lettering and the marker across together. */}
-        <span className="booking-fill" aria-hidden="true">{face}</span>
+        <CalendarIcon className="size-4.5" />
+        {booking.label}
+        <ArrowUpRight className="work-btn-arrow" />
         <span className="sr-only"> — {booking.duration} on {booking.location}</span>
       </a>
 
