@@ -55,7 +55,7 @@ export function HomeWork() {
                   </Link>
                 </h3>
 
-                <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{project.summary ?? project.description}</p>
+                <p className="mt-3 max-w-reading text-body-sm leading-relaxed text-ink-2">{project.summary ?? project.description}</p>
 
                 <div className="work-actions">
                   {outbound.map((link) => (

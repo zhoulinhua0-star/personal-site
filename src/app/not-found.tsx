@@ -16,7 +16,7 @@ export default function NotFound() {
       <p className="lead mt-6 max-w-[42ch]">
         That page does not exist — it may have been renamed, or never existed at all.
       </p>
-      <Link href="/" className="group mt-10 inline-flex items-center gap-2 self-start text-[15px] font-medium text-accent">
+      <Link href="/" className="group mt-10 inline-flex items-center gap-2 self-start text-body-sm font-medium text-accent">
         <span className="link-underline">Back to the homepage</span>
         <ArrowUpRight className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </Link>

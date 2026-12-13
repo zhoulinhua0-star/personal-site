@@ -36,7 +36,7 @@ export default function HomePage() {
               href={github.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="more-github mx-auto flex min-h-11 w-fit items-center gap-1.5 text-[15px] font-semibold text-accent hover:text-accent-deep focus-visible:text-accent-deep"
+              className="more-github mx-auto flex min-h-11 w-fit items-center gap-1.5 text-body-sm font-semibold text-accent hover:text-accent-deep focus-visible:text-accent-deep"
             >
               <span className="underline decoration-1 underline-offset-4">More on GitHub</span>
               <ArrowUpRight className="size-4.5" />
@@ -75,7 +75,7 @@ export default function HomePage() {
                 })}
               </time>
               <h3 className="work-title text-balance">{article.title}</h3>
-              <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{article.summary}</p>
+              <p className="mt-3 max-w-reading text-body-sm leading-relaxed text-ink-2">{article.summary}</p>
               <a
                 className="work-link editorial-link mt-3 items-center font-semibold"
                 href={article.href}
