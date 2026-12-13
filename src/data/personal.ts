@@ -140,7 +140,17 @@ export const hero = {
   /** One or two short paragraphs under the Now block. Keep the hero uncrowded. */
   intro:
     "Software engineering, AI and agent systems, developer tools, and product engineering. I like the part where an idea becomes something you can actually open and use.",
-  /** Small technical marker rendered next to the hero's system readout. */
+  booking: {
+    label: "Talk to me",
+    title: "Let’s talk.",
+    duration: "30 minutes",
+    location: "Google Meet",
+    href: "https://calendar.app.google/VqJ5ZDUAfFGhMwF26",
+    // Usual weekday hours for planning. Google checks actual availability.
+    hours: { zone: "America/New_York", start: 9, end: 17, minutes: 30 },
+    // Keep in step with the booking page's "Maximum booking window" setting.
+    daysAhead: 60,
+  },
   status: "Open to interesting work",
 } as const;
 

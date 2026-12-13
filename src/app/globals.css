@@ -52,6 +52,9 @@
   /* — Marker (highlighter yellow — background swipe only, never text) */
   --color-marker: #ffd64a;
 
+  /* — Scrim (modal backdrop) ———————————————————————————————————— */
+  --color-scrim: rgb(15 16 14 / 0.42);
+
   /* — Grid (engineering graph-paper ruling) ———————————————————— */
   --color-grid: rgb(26 22 10 / 0.018);
 
@@ -1356,8 +1359,6 @@
   .home-intro { padding-block: clamp(42px, 6vw, 76px) 28px; }
   .intro-grid { display: grid; gap: 30px; margin-top: 24px; }
   .intro-copy { max-width: 48ch; margin-top: 26px; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.65; color: var(--color-ink-2); }
-  .intro-status { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; font-size: 13px; color: var(--color-ink-3); }
-  .intro-status:hover { color: var(--color-accent); }
   .intro-now { align-self: start; }
   .intro-links { margin-top: 24px; }
   .editorial-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--color-accent); font-size: 14px; font-weight: 500; }
@@ -1565,19 +1566,23 @@
   }
 
   /* Marker fill, run left to right like the nav swipe. */
-  .work-btn::before {
+  .work-btn:not(.booking-trigger)::before {
     content: "";
+    z-index: -1;
+  }
+
+  .work-btn::before,
+  .booking-fill {
     position: absolute;
     inset: 0;
-    z-index: -1;
     border-radius: inherit;
     background: var(--color-marker);
-    clip-path: inset(0 100% 0 0 round 999px);
+    clip-path: inset(0 100% 0 0 round var(--wipe-radius, 999px));
     transition: clip-path 0.45s var(--ease-out-soft);
   }
 
   /* 36px button, 44px target. */
-  .work-btn::after {
+  .work-btn:not(.booking-trigger)::after {
     content: "";
     position: absolute;
     inset: -4px;
@@ -1591,11 +1596,83 @@
     box-shadow: var(--shadow-card);
   }
 
-  .work-btn:hover::before,
-  .work-btn:focus-visible::before { clip-path: inset(0 0 0 0 round 999px); }
+  .work-btn:is(:hover, :focus-visible)::before,
+  .work-btn:is(:hover, :focus-visible) .booking-fill {
+    clip-path: inset(0 0 0 0 round var(--wipe-radius, 999px));
+  }
 
   .work-btn:active {
     box-shadow: 0 0 0 4px var(--color-accent-soft);
+  }
+
+  .booking-trigger {
+    --wipe-radius: var(--radius-sm);
+    height: 44px;
+    border-radius: var(--wipe-radius);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .booking-fill {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+
+  .booking-dialog {
+    width: min(51rem, 96vw);
+    max-width: 100%;
+    max-height: 94dvh;
+    margin: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .booking-dialog > div { max-height: inherit; height: 100%; }
+
+  .booking-dialog::backdrop {
+    background: var(--color-scrim);
+    backdrop-filter: blur(5px);
+  }
+
+  #booking-title {
+    width: fit-content;
+    background: linear-gradient(var(--color-marker) 0 0) right 93% / 47% 0.18em no-repeat;
+  }
+
+  /* Keep the gutter so hiding the scrollbar does not shift the page sideways. */
+  html:has(.booking-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+  @media (max-width: 639px), (max-height: 540px) {
+    .booking-dialog {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .booking-dialog[open] {
+      transition: opacity 0.2s, translate 0.28s var(--ease-out-soft);
+      @starting-style {
+        opacity: 0;
+        translate: 0 12px;
+      }
+    }
   }
 
   @media (min-width: 768px) {
@@ -1647,6 +1724,7 @@
 }
 
 :root[data-theme="dark"] .award-badge,
+:root[data-theme="dark"] .booking-fill,
 :root[data-theme="dark"] .work-btn:hover,
 :root[data-theme="dark"] .work-btn:focus-visible { color: var(--color-paper); }
 :root[data-theme="dark"] .work-shot::after { mix-blend-mode: normal; }
@@ -1902,4 +1980,84 @@ html[data-theme-transition]::view-transition { pointer-events: none; }
 .cat, .cat-stub {
   right: max(clamp(18px, 2.4vw, 34px), calc(env(safe-area-inset-right, 0px) + 12px));
   bottom: max(clamp(18px, 2.4vw, 34px), calc(env(safe-area-inset-bottom, 0px) + 12px));
+}
+
+@layer components {
+  .picker {
+    display: grid;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-paper-2);
+  }
+
+  .picker-month { padding: 0.75rem; }
+  .picker-month .label { padding-block: 0.75rem; }
+  .picker-month .mono-xs { margin-top: 1rem; }
+
+  .picker-day {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: var(--color-paper-3);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .picker-day:disabled {
+    background: transparent;
+    color: var(--color-ink-3);
+    font-weight: 400;
+  }
+
+  .picker-day:enabled:hover { box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .picker-day[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+  .picker-day[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: 10%;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .picker-times {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .picker-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  @media (min-width: 640px) {
+    .picker-month { padding: 1.25rem; }
+    .picker-day { aspect-ratio: auto; height: clamp(40px, calc((94dvh - 384px) / 5), 60px); }
+    .picker { grid-template-columns: minmax(0, 1.85fr) minmax(14rem, 1fr); }
+    .picker-times {
+      padding: 1.25rem;
+      border-top: none;
+      border-left: 1px solid var(--color-line);
+    }
+    @media (max-height: 690px) {
+      .picker > div { padding-block: 0.5rem; }
+      .picker .label { padding-block: 0.25rem; }
+      .picker .mono-xs { margin-top: 0.5rem; }
+    }
+    .picker-list {
+      grid-template-columns: 1fr;
+      contain: size;
+      flex: 1 1 0px;
+      overflow-y: auto;
+      padding: 5px;
+      margin: -5px;
+    }
+  }
 }

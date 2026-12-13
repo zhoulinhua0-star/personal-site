@@ -30,6 +30,15 @@ export function ArrowUpRight(props: IconProps) {
   );
 }
 
+export function CalendarIcon(props: IconProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" {...props}>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M7.5 3v4m9-4v4M3 10h18m-13 5h3m-3 3h1" />
+    </svg>
+  );
+}
+
 /** A ribbon medal, for the award line on a winning project. */
 export function AwardIcon(props: IconProps) {
   return (
