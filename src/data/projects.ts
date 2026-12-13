@@ -5,8 +5,8 @@
  *
  *  HOW TO ADD A PROJECT
  *  1. Copy an existing object in `projects` and change the fields.
- *  2. Put its screenshots in  public/projects/<slug>/  (main.png, plus any
- *     extras). Reference them as "/projects/<slug>/main.png".
+ *  2. Put its screenshots in  public/projects/<slug>/  (main.webp, plus any
+ *     extras). Reference them as "/projects/<slug>/main.webp".
  *  3. Delete `placeholder: true` so the PLACEHOLDER chip disappears.
  *
  *  HOW TO REPLACE A SCREENSHOT
@@ -27,7 +27,7 @@ export type CategorySlug =
   | "open-source";
 
 export type ProjectImage = {
-  /** Path under /public, e.g. "/projects/my-app/main.png". */
+  /** Path under /public, e.g. "/projects/my-app/main.webp". */
   src: string;
   /** Describe what the screenshot shows. Required for accessibility. */
   alt: string;
@@ -261,11 +261,11 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Next.js", "LLM API", "REST APIs"],
     images: [
       {
-        src: "/projects/campus-decoder/main.png",
+        src: "/projects/campus-decoder/main.webp",
         alt: "Campus Decoder's landing page: 'Decode the rules no one teaches', beside the four-step understand, practice, feedback, act path",
       },
       {
-        src: "/projects/campus-decoder/secondary.png",
+        src: "/projects/campus-decoder/secondary.webp",
         alt: "Campus Decoder's scenario picker: office hours, emailing a professor, and group project conflict",
       },
     ],
@@ -284,11 +284,11 @@ export const projects: Project[] = [
     tech: ["JavaScript", "HTML/CSS"],
     images: [
       {
-        src: "/projects/precisiontyper/main.png",
+        src: "/projects/precisiontyper/main.webp",
         alt: "PrecisionTyper's dark landing page with the heading 'Master typing speed & accuracy', a Play now button, and keyboard sound options",
       },
       {
-        src: "/projects/precisiontyper/secondary.png",
+        src: "/projects/precisiontyper/secondary.webp",
         alt: "PrecisionTyper's typing canvas with a target passage, strict character matching, session settings, and a home-row starting guide",
       },
     ],
