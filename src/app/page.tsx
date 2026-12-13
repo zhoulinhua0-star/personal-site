@@ -55,6 +55,7 @@ export default function HomePage() {
           aside={
             <a className="editorial-link" href={writing.archive} target="_blank" rel="noopener noreferrer">
               All articles on X <ArrowUpRight />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           }
         >

@@ -120,7 +120,7 @@ export function BookingPicker({ booking, email, now: openedAt }: PickerProps) {
             <div className="flex rounded-sm bg-paper-3 p-0.5 text-xs font-medium">
               {[false, true].map((value) => (
                 <button key={String(value)} type="button" aria-pressed={value === use24}
-                  className="h-8 w-11 rounded-sm text-ink-2 aria-pressed:bg-paper-2 aria-pressed:text-ink aria-pressed:shadow-card"
+                  className="h-8 w-11 rounded-sm text-ink-2 aria-pressed:bg-paper-2 aria-pressed:text-ink aria-pressed:not-active:shadow-card"
                   onClick={() => setUse24(value)}>{value ? "24h" : "12h"}</button>
               ))}
             </div>
