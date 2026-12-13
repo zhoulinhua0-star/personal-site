@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CatCompanion } from "@/components/cat-companion";
 import { ClickRipple } from "@/components/click-ripple";
+import { MouseTrail } from "@/components/mouse-trail";
 import { identity, site } from "@/data/personal";
 import "./globals.css";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <MouseTrail />
         <ClickRipple />
         {/* Pinned over every page rather than living inside the hero: it is a
             companion, and it remembers where you dragged it across routes. */}
