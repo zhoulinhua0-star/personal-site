@@ -201,6 +201,29 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/zhoulinhua0-star/hackprinceton-2026",
   },
   {
+    slug: "semred",
+    home: true,
+    title: "Semred",
+    summary: "Redact sensitive documents on your Mac. Semred gives each person a consistent label, so you can still follow who said what. Detection and review run locally.",
+    description:
+      "Black out every name in a transcript and it gets hard to tell who said what. Semred can recognize that “Dr. Alice Nguyen” and “Nguyen” refer to the same person and give both mentions the same label. You can inspect each replacement before export. The Mac app runs detection and OCR locally, then reads the exported file back to check for sensitive text that slipped through.",
+    category: "ai-products",
+    year: "2026",
+    status: "Mac private beta",
+    tech: ["Tauri", "Python", "FastAPI", "Qwen", "GLiNER", "Apple Vision"],
+    images: [
+      {
+        src: "/projects/semred/main.webp",
+        alt: "Semred’s homepage shows phone numbers and addresses passing through a redaction strip.",
+      },
+      {
+        src: "/projects/semred/secondary.webp",
+        alt: "Semred’s inspector shows a name, hospital, date and medical condition alongside their replacements.",
+      },
+    ],
+    liveUrl: "https://semred.com/",
+  },
+  {
     slug: "prospecto",
     home: true,
     title: "Prospecto",
