@@ -22,7 +22,7 @@ actually change lives in plain data files, so adding a project — or teaching t
 pose — never means opening a component.
 
 - **Live** — [linhuazhou.com](https://linhuazhou.com)
-- **Pages** — `/` hub · `/projects` · `/experiments` · `/approach` · `/resume`
+- **Pages** — `/` hub · `/projects` · `/experiments` · `/approach` · `/resume` · `/writing/[slug]`
 - **Build** — Next.js 16 App Router, `output: "export"` — fully static
 - **Runtime dependencies** — React and React DOM. Nothing else.
 
@@ -30,6 +30,12 @@ No CMS, no database, no analytics, no third-party requests at runtime. The page 
 entirely from its own origin, which also keeps it reachable from mainland China.
 
 ---
+
+## Adding an article
+
+1. Copy `src/content/writing/deepseek-v3.ts` into a new file in the same folder. Give the export a new name and set a unique URL slug, title, date, summary and local cover with alt text. Omit `xUrl` for a site-only article.
+2. Write the introduction and sections as paragraphs. Use an array of strings for a bulleted list. Give each section a stable, unique anchor ID.
+3. Import the entry in `src/data/writing.ts` and put it first in `writing.articles`. The build generates the homepage card, `/writing/<slug>/`, article metadata and sitemap entry.
 
 ## The cat
 

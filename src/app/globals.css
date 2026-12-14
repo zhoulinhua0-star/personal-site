@@ -2025,6 +2025,11 @@ html[data-theme-transition]::view-transition { pointer-events: none; }
 @media (max-width: 639px) {
   .nav-link::after { inset-inline: -4px; }
 }
+/* Leave the reading column and its section links clear on narrower screens. */
+@media (width < 87.5rem) {
+  body:has(.article-reader) :is(.cat, .cat-stub) { display: none; }
+}
+
 /* Keep the tablet companion clear of the home indicator and rounded corners. */
 .cat, .cat-stub {
   right: max(clamp(18px, 2.4vw, 34px), calc(env(safe-area-inset-right, 0px) + 12px));

@@ -4,7 +4,7 @@ import { Hero } from "@/components/hero";
 import { HomeWork } from "@/components/home-work";
 import { ExperimentList } from "@/components/experiment-list";
 import { ArrowUpRight } from "@/components/icons";
-import { writing } from "@/data/writing";
+import { articleDate, articlePath, writing } from "@/data/writing";
 import { Section } from "@/components/section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -23,7 +23,6 @@ const personJsonLd = {
 };
 
 export default function HomePage() {
-  const article = writing.latest;
   return (
     <>
       <SiteHeader current="/" />
@@ -59,34 +58,39 @@ export default function HomePage() {
             </a>
           }
         >
-          <article className="work-row pt-0">
-            <div className="work-shot">
-              <Image
-                src={article.cover}
-                alt={article.coverAlt}
-                width={560}
-                height={350}
-              />
-            </div>
-            <div className="work-body">
-              <time className="label" dateTime={article.date}>
-                {new Date(article.date).toLocaleDateString("en-US", {
-                  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-                })}
-              </time>
-              <h3 className="work-title text-balance">{article.title}</h3>
-              <p className="mt-3 max-w-reading text-body-sm leading-relaxed text-ink-2">{article.summary}</p>
-              <a
-                className="work-link editorial-link mt-3 items-center font-semibold"
-                href={article.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Read on X <ArrowUpRight />
-                <span className="sr-only"> — {article.title} (opens in a new tab)</span>
-              </a>
-            </div>
-          </article>
+          <ul className="work-list">
+            {writing.articles.map((article, index) => (
+              <li key={article.slug}>
+                <article className={index === 0 ? "work-row pt-0" : "work-row"}>
+                  <div className="work-shot">
+                    <Image src={article.cover} alt={article.coverAlt} width={560} height={350} />
+                  </div>
+                  <div className="work-body">
+                    <time className="label" dateTime={article.date}>{articleDate(article.date)}</time>
+                    <h3 className="work-title text-balance">{article.title}</h3>
+                    <p className="mt-3 max-w-reading text-body-sm leading-relaxed text-ink-2">{article.summary}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-6">
+                      <Link className="work-link editorial-link items-center font-semibold" href={articlePath(article.slug)}>
+                        Read article <span aria-hidden="true">→</span>
+                        <span className="sr-only"> — {article.title}</span>
+                      </Link>
+                      {article.xUrl && (
+                        <a
+                          className="editorial-link relative z-2"
+                          href={article.xUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Read on X <ArrowUpRight />
+                          <span className="sr-only"> — {article.title} (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
         </Section>
       </main>
       <SiteFooter />
