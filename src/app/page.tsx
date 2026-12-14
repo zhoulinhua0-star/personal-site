@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/hero";
@@ -63,7 +64,9 @@ export default function HomePage() {
               <li key={article.slug}>
                 <article className={index === 0 ? "work-row pt-0" : "work-row"}>
                   <div className="work-shot">
-                    <Image src={article.cover} alt={article.coverAlt} width={560} height={350} />
+                    <ViewTransition name={`article-${article.slug}`} share="article-cover" default="none">
+                      <Image src={article.cover} alt={article.coverAlt} width={560} height={350} />
+                    </ViewTransition>
                   </div>
                   <div className="work-body">
                     <time className="label" dateTime={article.date}>{articleDate(article.date)}</time>

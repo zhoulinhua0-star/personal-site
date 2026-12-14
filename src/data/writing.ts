@@ -1,9 +1,10 @@
 import { deepseekV3 } from "@/content/writing/deepseek-v3";
 
-// A paragraph is a string. A list is an array of its items.
-export type ArticleBlock = string | string[];
+type Inline = string | { text: string; style: "bold" | "italic" } | { text: string; href: string };
+export type Paragraph = string | Inline[];
+export type ArticleBlock = Paragraph | { items: Paragraph[] };
 
-type Article = {
+export type Article = {
   slug: string;
   title: string;
   date: string;
@@ -28,4 +29,13 @@ export function articleDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
+}
+
+export function articleWordCount({ intro, sections }: Article) {
+  const blocks = [...intro, ...sections.flatMap((section) => section.blocks)];
+  return blocks
+    .flatMap((block) => typeof block === "object" && "items" in block ? block.items : [block])
+    .map((paragraph) => typeof paragraph === "string" ? paragraph :
+      paragraph.map((part) => typeof part === "string" ? part : part.text).join(""))
+    .join(" ").match(/\S+/g)?.length ?? 0;
 }

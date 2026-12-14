@@ -1839,7 +1839,17 @@ html[data-theme-transition]::view-transition-new(root) {
   mask-repeat: no-repeat;
   animation: theme-reveal 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-html[data-theme-transition]::view-transition { pointer-events: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(.article-cover) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
 @keyframes theme-reveal {
   from {
     mask-size: 0px 0px;

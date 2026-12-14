@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { ArrowUpRight } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { identity, site } from "@/data/personal";
-import { articleDate, articlePath, writing, type ArticleBlock } from "@/data/writing";
+import { articleDate, articlePath, articleWordCount, writing, type ArticleBlock, type Paragraph } from "@/data/writing";
 import styles from "./article.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,21 +36,55 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function InlineText({ content }: { content: Paragraph }) {
+  if (typeof content === "string") return content;
+  return content.map((part, index) => {
+    if (typeof part === "string") return part;
+    if ("href" in part) {
+      return (
+        <a key={index} href={part.href} target="_blank" rel="noopener noreferrer"
+          aria-label={`${part.text} (opens in a new tab)`}>
+          {part.text}
+        </a>
+      );
+    }
+    return part.style === "bold" ? <strong key={index}>{part.text}</strong> : <em key={index}>{part.text}</em>;
+  });
+}
+
 function Prose({ blocks }: { blocks: ArticleBlock[] }) {
-  return blocks.map((block, index) => typeof block === "string" ? (
-    <p key={index}>{block}</p>
-  ) : (
+  return blocks.map((block, index) => typeof block === "object" && "items" in block ? (
     <ul key={index}>
-      {block.map((item) => <li key={item}>{item}</li>)}
+      {block.items.map((item, i) => <li key={i}><InlineText content={item} /></li>)}
     </ul>
+  ) : (
+    <p key={index}><InlineText content={block} /></p>
   ));
+}
+
+function ReadingOptions() {
+  return (
+    <fieldset className={styles.options}>
+      <legend className="sr-only">Reading preferences</legend>
+      <label>
+        <input type="checkbox" className="sr-only" name="serif" />
+        Serif
+      </label>
+      {["Small", "Default", "Large"].map((size) => (
+        <label key={size}>
+          <input type="radio" name="text-size" className="sr-only" value={size}
+            defaultChecked={size === "Default"} aria-label={`${size} text`} />
+          <span aria-hidden="true">A</span>
+        </label>
+      ))}
+    </fieldset>
+  );
 }
 
 export default async function ArticlePage({ params }: Props) {
   const article = await getArticle(params);
   const { intro, sections, title, date } = article;
-  const words = [...intro, ...sections.flatMap((section) => section.blocks)]
-    .flat().join(" ").trim().split(/\s+/).length;
+  const words = articleWordCount(article);
   const contents = (
     <>
       <ol>
@@ -87,9 +122,13 @@ export default async function ArticlePage({ params }: Props) {
       <SiteHeader />
       <main id="main" className="shell article-reader">
         <article className={styles.article}>
-          <Link className="inline-flex min-h-11 items-center gap-2 text-ui text-ink-2 hover:text-accent" href="/#writing">
-            <span aria-hidden="true">←</span> Back to writing
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Link className="group inline-flex min-h-11 items-center gap-2 text-ui text-ink-2 transition-colors hover:text-accent" href="/#writing">
+              <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
+              <span className="link-underline">Back to writing</span>
+            </Link>
+            <ReadingOptions />
+          </div>
           <header className={styles.masthead}>
             <div>
               <h1 className="text-balance">
@@ -103,10 +142,12 @@ export default async function ArticlePage({ params }: Props) {
                 <span>{Math.ceil(words / 225)} min read</span>
               </div>
             </div>
-            <Image
-              src={article.cover} alt={article.coverAlt} width={560} height={350}
-              loading="eager" fetchPriority="high" className="w-full rounded-md shadow-shot"
-            />
+            <ViewTransition name={`article-${article.slug}`} share="article-cover" default="none">
+              <Image
+                src={article.cover} alt={article.coverAlt} width={560} height={350}
+                loading="eager" fetchPriority="high" className="w-full rounded-md shadow-shot"
+              />
+            </ViewTransition>
           </header>
           <div className={styles.layout}>
             {sections.length > 1 && (
