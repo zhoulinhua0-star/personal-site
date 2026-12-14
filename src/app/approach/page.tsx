@@ -16,7 +16,7 @@ export default function AboutPage() {
     <>
       <SiteHeader current="/approach" />
       <Subpage
-        number="03"
+        number="04"
         label="Approach"
         title="Engineering with a bias toward things people can actually use."
       >
