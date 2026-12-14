@@ -11,7 +11,6 @@ export function SiteFooter() {
       <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
         <p className="mono-xs text-ink-3">
           © {identity.year} {identity.name}
-          {identity.nameAlt ? <span className="ml-2 text-ink-4">{identity.nameAlt}</span> : null}
         </p>
         <p className="mono-xs max-w-lead text-ink-4">{footer.note}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
