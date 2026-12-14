@@ -29,7 +29,7 @@ export const identity = {
   /** Chinese name beside the homepage wordmark and in its structured data. */
   nameAlt: "周琳桦",
   /** Small label above the name in the hero. */
-  role: "Developer · NYU ’30",
+  role: "Builder · NYU ’30",
   /** Right-hand marker in the hero. */
   year: "2026",
 } as const;
