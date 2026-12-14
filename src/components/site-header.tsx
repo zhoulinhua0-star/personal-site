@@ -10,7 +10,6 @@ const nav = [
   { label: "Projects", href: "/projects" },
   { label: "Writing", href: "/#writing" },
   { label: "Experiments", href: "/experiments" },
-  { label: "Approach", href: "/approach" },
   { label: "Résumé", href: "/resume", wide: true },
 ];
 
@@ -33,7 +32,7 @@ export function SiteHeader({ current }: { current?: string }) {
         </Link>
 
         <nav aria-label="Sections">
-          <ul className="flex items-center gap-2 min-[410px]:gap-2.5 sm:gap-5">
+          <ul className="flex items-center gap-3 sm:gap-5">
             {nav.map((item) => {
               const active = current === item.href;
               return (

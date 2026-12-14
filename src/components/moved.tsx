@@ -3,10 +3,8 @@ import Link from "next/link";
 /**
  * A page that used to live at this path and does not any more.
  *
- * The sections are named Projects, Experiments and Approach, so their URLs say
- * so too — but /work, /lab and /about were the addresses for the site's first
- * months, and they are in Google's index and in whatever links have already
- * been handed out. Deleting them would answer those with a 404.
+ * Previously published URLs can still be bookmarked or indexed.
+ * Keep those links working when a page is renamed or retired.
  *
  * `next.config.ts` has `output: "export"`, and a redirect in a Next config is a
  * server behaviour — with a static export it is silently not applied, and

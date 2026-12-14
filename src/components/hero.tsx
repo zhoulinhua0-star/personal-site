@@ -4,6 +4,7 @@ import { BookingDialog } from "./booking-dialog";
 import { CommandDeck } from "./command-deck";
 import { ArrowUpRight } from "./icons";
 import { LinkStrip } from "./link-strip";
+import { Skyline } from "./skyline";
 
 export function Hero() {
   return (
@@ -62,6 +63,7 @@ export function Hero() {
         </div>
         <LinkStrip className="intro-links max-[500px]:grid max-[500px]:grid-cols-3 max-[500px]:gap-x-3" />
       </div>
+      <Skyline />
     </section>
   );
 }
