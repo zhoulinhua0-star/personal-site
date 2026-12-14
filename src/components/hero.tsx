@@ -41,7 +41,7 @@ export function Hero() {
           </div>
           <dl className="intro-now">
             {hero.now.map((row) => (
-              <div key={row.label} className="border-t border-line py-4">
+              <div key={row.label} className="border-t border-line">
                 <dt className="label mb-2">{row.label}</dt>
                 <dd className="text-body-xs leading-relaxed text-ink-2">
                   {row.href?.startsWith("/") ? (
@@ -60,7 +60,7 @@ export function Hero() {
             ))}
           </dl>
         </div>
-        <LinkStrip className="intro-links" />
+        <LinkStrip className="intro-links max-[500px]:grid max-[500px]:grid-cols-3 max-[500px]:gap-x-3" />
       </div>
     </section>
   );

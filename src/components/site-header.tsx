@@ -18,7 +18,7 @@ const github = links.find((link) => link.kind === "github");
 export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-[10px]">
-      <div className="shell flex h-15 items-center justify-between gap-2 sm:gap-4">
+      <div className="shell flex h-(--header-row) items-center justify-between gap-2 max-[360px]:px-3 sm:gap-4">
         {/* The corner carries where I am and what time it is here, in place of a
             wordmark. It stays a link to the index so the long-standing "click
             the top-left to go home" habit still works, and the accessible name
@@ -33,7 +33,7 @@ export function SiteHeader({ current }: { current?: string }) {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <nav aria-label="Sections">
-            <ul className="flex items-center gap-3 sm:gap-5">
+            <ul className="flex items-center gap-3 max-[360px]:gap-2 sm:gap-5">
               {nav.map((item) => {
                 const active = current === item.href;
                 return (
