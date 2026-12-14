@@ -16,7 +16,7 @@ export default function LabPage() {
     <>
       <SiteHeader current="/experiments" />
       <Subpage
-        number="02"
+        number="03"
         label="Experiments"
         title="Open source and small studies."
         aside="Smaller things: libraries, prototypes, and studies that answered a question I had."

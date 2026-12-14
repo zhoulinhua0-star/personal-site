@@ -1,6 +1,6 @@
 <p align="center">
   <img src="./assets/readme/hero.svg" width="100%"
-       alt="linhuazhou.com — a static personal site with no runtime dependencies beyond React, where everything you edit is three data files. Index: /projects, /experiments, /approach, plus /resume.">
+       alt="linhuazhou.com — a static personal site with no runtime dependencies beyond React, where everything you edit is three data files. Index: /projects, /#writing, /experiments, plus /resume.">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ actually change lives in plain data files, so adding a project — or teaching t
 pose — never means opening a component.
 
 - **Live** — [linhuazhou.com](https://linhuazhou.com)
-- **Pages** — `/` hub · `/projects` · `/experiments` · `/approach` · `/resume` · `/writing/[slug]`
+- **Pages** — `/` hub · `/projects` · `/#writing` · `/experiments` · `/resume` · `/writing/[slug]`
 - **Build** — Next.js 16 App Router, `output: "export"` — fully static
 - **Runtime dependencies** — React and React DOM. Nothing else.
 
@@ -132,10 +132,8 @@ Repository setup, already in place:
 `public/CNAME` keeps the custom domain attached on every deploy — do not delete it.
 `public/.nojekyll` stops Pages from filtering `_next/`.
 
-**The old URLs still resolve.** `/work`, `/lab` and `/about` were the addresses for the
-site's first months, so they stay as `noindex` stubs that canonicalise to the new page and
-redirect with a meta refresh — the one redirect a flat file can carry, since a static export
-has no server to honour a Next.js `redirects()` rule and GitHub Pages has no rewrite layer.
+**The old URLs still resolve.** Static `noindex` pages use a meta refresh to send
+`/work` to Projects, `/lab` to Experiments, and both `/about` and `/approach` to the homepage.
 
 Because the site is served from the domain root, there is **no `basePath`**. Moving it to
 `https://<user>.github.io/<repo>/` would require adding `basePath` and `assetPrefix` to
@@ -150,16 +148,16 @@ src/
   app/
     layout.tsx        metadata, font preload, click ripple, the cat
     page.tsx          the landing hub
-    projects/ experiments/ approach/   the three content pages
+    projects/ experiments/ writing/    the three content pages
     resume/           the PDF, embedded on a laptop and handed over on a phone
-    work/ lab/ about/                   redirect stubs for the old URLs
+    work/ lab/ about/ approach/         redirect stubs for the old URLs
     globals.css       design tokens + every component style
     not-found.tsx     404
     robots.ts  sitemap.ts  icon.png
   components/         small, single-purpose pieces
     hub-grid.tsx      the landing page's three destination cards
     project-card.tsx  one project and its screenshot stack
-    moved.tsx         the meta-refresh stub behind /work, /lab and /about
+    moved.tsx         the meta-refresh stub for old URLs
     cat-companion.tsx the desk companion — drag, poke, doze
     command-deck.tsx  the background artwork and its pointer parallax
   data/

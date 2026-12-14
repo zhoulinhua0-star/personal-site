@@ -8,7 +8,6 @@ const routes = [
   { path: "/", priority: 1 },
   { path: "/projects/", priority: 0.8 },
   { path: "/experiments/", priority: 0.7 },
-  { path: "/approach/", priority: 0.6 },
   { path: "/resume/", priority: 0.6 },
   ...writing.articles.map(({ slug }) => ({ path: articlePath(slug), priority: 0.7 })),
 ];
