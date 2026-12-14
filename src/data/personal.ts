@@ -26,15 +26,10 @@ export const site = {
 
 export const identity = {
   name: "Linhua Zhou",
-  /**
-   * Secondary script shown beneath the wordmark, and the JSON-LD
-   * `alternateName`. Empty means the site is English-only: the hero, the footer
-   * and the structured data each drop it on their own, so this is the single
-   * switch. Set it back to "周琳桦" to restore all three.
-   */
-  nameAlt: "",
+  /** Chinese name beside the homepage wordmark and in its structured data. */
+  nameAlt: "周琳桦",
   /** Small label above the name in the hero. */
-  role: "Developer · Builder",
+  role: "Developer · NYU ’30",
   /** Right-hand marker in the hero. */
   year: "2026",
 } as const;
@@ -96,13 +91,14 @@ for (const [key, entry] of Object.entries(places)) {
 
 /** One row of the hero's Now block. */
 export type NowRow = {
-  /** Printed uppercase in the left column. Keep it to ten characters — the
-   *  column is 5.5rem, which is about twelve mono characters at this size. */
+  /** Uppercase label above the value. */
   label: string;
   /** Keep it under ~60 characters; past that it wraps to a second line. */
   value: string;
-  /** Optional. A row with one becomes a link, arrow and all. */
+  /** Optional destination for the value. */
   href?: string;
+  /** Additional text outside the link. */
+  detail?: string;
 };
 
 export const hero = {
@@ -131,10 +127,10 @@ export const hero = {
       href: "https://asterlo.io",
     },
     {
-      label: "Education",
-      // Becomes the present in autumn 2026: change the label to "At", drop the
-      // year, and give `Now` whatever you are building by then.
-      value: "NYU — CS & Mathematics",
+      label: "HackPrinceton 2026",
+      value: "Syllabus Crew",
+      href: "/projects/#syllabus-crew",
+      detail: "Photon 2.0 track winner",
     },
   ] as readonly NowRow[],
   /** One or two short paragraphs under the Now block. Keep the hero uncrowded. */

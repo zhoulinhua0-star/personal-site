@@ -43,12 +43,9 @@ export default function HomePage() {
             </a>
           )}
         </Section>
-        <Section id="small-things" number="02" label="Experiments & open source" title="Small things, shared." aside={<Link className="editorial-link" href="/experiments/">All experiments <span aria-hidden="true">→</span></Link>}>
-          <ExperimentList limit={3} />
-        </Section>
         <Section
           id="writing"
-          number="03"
+          number="02"
           label="Writing"
           title="What I’m learning."
           aside={
@@ -91,6 +88,9 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </Section>
+        <Section id="small-things" number="03" label="Experiments & open source" title="Small things, shared." aside={<Link className="editorial-link" href="/experiments/">All experiments <span aria-hidden="true">→</span></Link>}>
+          <ExperimentList limit={3} />
         </Section>
       </main>
       <SiteFooter />
