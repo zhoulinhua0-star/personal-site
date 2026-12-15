@@ -1357,7 +1357,9 @@
     *::after {
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
+      /* Even tiny transitions can delay inherited text colors by a frame per
+         ancestor in WebKit, briefly hiding headings during a theme change. */
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }
@@ -1412,11 +1414,17 @@
     inset: 0;
     background: center / contain no-repeat;
   }
+  /* WebKit can keep the device palette in a background SVG after the site
+     theme changes. Select the palette explicitly, just like reduced motion. */
   .skyline[data-scene="village"]::before { background-image: url("/backgrounds/village.svg"); }
   .skyline[data-scene="midtown"]::before { background-image: url("/backgrounds/midtown.svg"); }
+  [data-theme="dark"] .skyline[data-scene="village"]::before { background-image: url("/backgrounds/village.svg#dark"); }
+  [data-theme="dark"] .skyline[data-scene="midtown"]::before { background-image: url("/backgrounds/midtown.svg#dark"); }
   @media (prefers-reduced-motion: reduce) {
     .skyline[data-scene="village"]::before { background-image: url("/backgrounds/village.svg#still"); }
     .skyline[data-scene="midtown"]::before { background-image: url("/backgrounds/midtown.svg#still"); }
+    [data-theme="dark"] .skyline[data-scene="village"]::before { background-image: url("/backgrounds/village.svg#dark-still"); }
+    [data-theme="dark"] .skyline[data-scene="midtown"]::before { background-image: url("/backgrounds/midtown.svg#dark-still"); }
   }
   @media (width < 600px) {
     /* Crop the outer buildings so the landmarks stay legible on phones. */

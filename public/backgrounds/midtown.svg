@@ -2,9 +2,7 @@
   <title>Midtown Manhattan at night</title>
   <style>
     svg { color: #1f57d6; --color-paper: #fcfaf6; }
-    @media (prefers-color-scheme: dark) {
-      svg { color: #94b7ff; --color-paper: #171918; }
-    }
+    svg:has(#dark:target, #dark-still:target) { color: #94b7ff; --color-paper: #171918; }
     @media (max-width: 620px) {
       svg { stroke-width: 2.2; }
     }
@@ -21,9 +19,11 @@
         55% { opacity: 1; }
       }
     }
-    #still:target ~ g * { animation: none; }
+    :is(#still, #dark-still):target ~ g * { animation: none; }
   </style>
   <g id="still"/>
+  <g id="dark"/>
+  <g id="dark-still"/>
   <g id="sky">
     <g class="rise">
       <circle cx="634" cy="63" r="29" fill="#ffcf41" stroke="none"/>

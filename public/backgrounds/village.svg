@@ -2,9 +2,7 @@
   <title>Washington Square Arch and a yellow taxi</title>
   <style>
     svg { color: #1f57d6; --color-paper: #fcfaf6; }
-    @media (prefers-color-scheme: dark) {
-      svg { color: #94b7ff; --color-paper: #171918; }
-    }
+    svg:has(#dark:target, #dark-still:target) { color: #94b7ff; --color-paper: #171918; }
     @media (max-width: 620px) {
       svg { stroke-width: 2.2; }
     }
@@ -27,9 +25,11 @@
         to { transform: translate(674px, 186px); }
       }
     }
-    #still:target ~ g * { animation: none; }
+    :is(#still, #dark-still):target ~ g * { animation: none; }
   </style>
   <g id="still"/>
+  <g id="dark"/>
+  <g id="dark-still"/>
   <g id="sky">
     <g class="rise">
       <circle cx="591" cy="65" r="33" fill="#ffcf41" stroke="none"/>
