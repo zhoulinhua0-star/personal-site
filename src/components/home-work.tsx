@@ -57,6 +57,8 @@ export function HomeWork() {
 
                 <p className="mt-3 max-w-reading text-body-sm leading-relaxed text-ink-2">{project.summary ?? project.description}</p>
 
+                {project.signal ? <p className="mono-xs mt-4 text-ink-3">{project.signal}</p> : null}
+
                 <div className="work-actions">
                   {outbound.map((link) => (
                     <a key={link.label} className="work-btn" href={link.href} target="_blank" rel="noreferrer noopener">
@@ -65,6 +67,13 @@ export function HomeWork() {
                       <span className="sr-only">— {project.title} (opens in a new tab)</span>
                     </a>
                   ))}
+                  {project.noteUrl ? (
+                    <Link className="work-btn" href={project.noteUrl}>
+                      <span>Read the note</span>
+                      <span aria-hidden="true">→</span>
+                      <span className="sr-only">— {project.title}</span>
+                    </Link>
+                  ) : null}
                   {project.status ? <span className="mono-xs text-ink-3">{project.status}</span> : null}
                 </div>
               </div>

@@ -58,6 +58,10 @@ export type Project = {
   award?: string;
   /** A demo video or recording, linked as "Demo video". */
   demoUrl?: string;
+  /** A write-up on this site, linked as "Read the note", e.g. "/writing/my-note/". */
+  noteUrl?: string;
+  /** One quiet line of evidence under the home summary, e.g. "89 visits / 10 countries". */
+  signal?: string;
   /** Listed in the home page's Selected work, in the order of this array. */
   home?: true;
   /** Shows a PLACEHOLDER chip. Delete this line once the entry is real. */
@@ -294,6 +298,38 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://precisiontyper.com",
     githubUrl: "https://github.com/zhoulinhua0-star/TypeRacerGame",
+  },
+  {
+    slug: "nyu-dc-simulator",
+    home: true,
+    title: "NYU DC Simulator",
+    summary:
+      "A browser game set in the NYU DC building at 1307 L Street NW, built in a day by persistent clanking. I shared it in one group chat and my cohort actually played it.",
+    description:
+      "A 3D browser game set in the NYU DC building at 1307 L Street NW, playable alone or online with a customizable character. I built it in a day by persistent clanking and shared it in my freshman cohort's Instagram group chat. The numbers below are its first day, from Cloudflare Web Analytics on Dec 22, 2026 with bots excluded.",
+    category: "experiments",
+    year: "2026",
+    status: "Live",
+    tech: ["JavaScript", "Three.js", "OpenStreetMap"],
+    // Sessions, not unique people. Source and breakdown are in the note.
+    signal: "89 visits / 10 countries / first day",
+    metrics: [
+      { label: "Visits", value: "89" },
+      { label: "Page views", value: "113" },
+      { label: "Countries", value: "10" },
+    ],
+    images: [
+      {
+        src: "/projects/nyu-dc-simulator/main.webp",
+        alt: "NYU DC Simulator: a character in a purple jacket stands outside the glass entrance of NYU Washington, DC at night, with a minimap in the corner",
+      },
+      {
+        src: "/projects/nyu-dc-simulator/secondary.webp",
+        alt: "The NYU DC Simulator title screen, with Play, Play Online, Customize Character and Settings over an aerial photo of the Washington Monument",
+      },
+    ],
+    liveUrl: "https://notnyudc.com",
+    noteUrl: "/writing/nyu-dc-simulator/",
   },
 ];
 

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { identity, site } from "@/data/personal";
-import { articleDate, articlePath, writing, type ArticleBlock } from "@/data/writing";
+import { articleDate, articlePath, writing, type ArticleBlock, type ArticleFigure } from "@/data/writing";
 import styles from "./article.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,21 +35,120 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const INLINE = /==(.+?)==|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+/** Renders ==marked text== and [links](https://…) inside a paragraph. */
+function inline(text: string) {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE)) {
+    parts.push(text.slice(last, match.index));
+    parts.push(
+      match[1] ? (
+        <mark key={match.index}>{match[1]}</mark>
+      ) : (
+        <a key={match.index} href={match[3]} target="_blank" rel="noopener noreferrer">
+          {match[2]}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ),
+    );
+    last = match.index + match[0].length;
+  }
+  parts.push(text.slice(last));
+  return parts;
+}
+
+function Figure({ block }: { block: ArticleFigure }) {
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.figureHead}>
+        <span className="label label-accent">{block.figure}</span>
+        <span className="label">{block.source}</span>
+      </div>
+      <dl className={styles.totals}>
+        {block.totals.map(({ label, value, marked }) => (
+          <div key={label}>
+            <dt className="label">{label}</dt>
+            <dd>{marked ? <mark>{value}</mark> : value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className={styles.lists}>
+        {block.lists.map(({ title, rows }) => {
+          const max = Math.max(...rows.map((row) => row.value));
+          return (
+            <div key={title}>
+              <p className="label">{title}</p>
+              <ul>
+                {rows.map(({ label, value }) => (
+                  <li key={label}>
+                    {label}
+                    <span aria-hidden="true" style={{ "--share": `${(value / max) * 100}%` } as React.CSSProperties} />
+                    <b>{value}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+      <figcaption>{block.note}</figcaption>
+      {block.receipt && (
+        <details className={styles.receipt}>
+          <summary>View the raw dashboard</summary>
+          {/* At phone width the dashboard's text is too small to read, so the
+              image opens at full size, as the project gallery's shots do. */}
+          <a
+            href={block.receipt.src} target="_blank" rel="noopener noreferrer"
+            aria-label={`Open the full-size image in a new tab: ${block.receipt.alt}`}
+          >
+            <Image
+              src={block.receipt.src} alt={block.receipt.alt}
+              width={block.receipt.width} height={block.receipt.height}
+              sizes="(min-width: 48rem) 40rem, 92vw"
+            />
+          </a>
+        </details>
+      )}
+    </figure>
+  );
+}
+
 function Prose({ blocks }: { blocks: ArticleBlock[] }) {
-  return blocks.map((block, index) => typeof block === "string" ? (
-    <p key={index}>{block}</p>
-  ) : (
-    <ul key={index}>
-      {block.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-  ));
+  return blocks.map((block, index) => {
+    if (typeof block === "string") return <p key={index}>{inline(block)}</p>;
+    if (Array.isArray(block)) {
+      return (
+        <ul key={index}>
+          {block.map((item) => <li key={item}>{inline(item)}</li>)}
+        </ul>
+      );
+    }
+    if ("quote" in block) {
+      return (
+        <figure key={index} className={styles.quote}>
+          <blockquote>“{block.quote}”</blockquote>
+          <figcaption className="label">{block.by}</figcaption>
+        </figure>
+      );
+    }
+    return <Figure key={index} block={block} />;
+  });
+}
+
+/** The readable words in a block, for the reading-time estimate. */
+function blockText(block: ArticleBlock) {
+  if (typeof block === "string") return block;
+  if (Array.isArray(block)) return block.join(" ");
+  return "quote" in block ? block.quote : block.note;
 }
 
 export default async function ArticlePage({ params }: Props) {
   const article = await getArticle(params);
   const { intro, sections, title, date } = article;
   const words = [...intro, ...sections.flatMap((section) => section.blocks)]
-    .flat().join(" ").trim().split(/\s+/).length;
+    .map(blockText).join(" ").trim().split(/\s+/).length;
   const contents = (
     <>
       <ol>
@@ -104,7 +203,8 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </div>
             <Image
-              src={article.cover} alt={article.coverAlt} width={560} height={350}
+              src={article.cover} alt={article.coverAlt}
+              width={article.coverSize?.width ?? 560} height={article.coverSize?.height ?? 350}
               loading="eager" fetchPriority="high" className="w-full rounded-md shadow-shot"
             />
           </header>
