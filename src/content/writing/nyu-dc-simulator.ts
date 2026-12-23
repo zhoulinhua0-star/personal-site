@@ -53,6 +53,7 @@ export const nyuDcSimulator = {
   summary:
     "I built NYU DC Simulator in a day and shared it in my cohort’s group chat. In its first day it logged 89 visits from 10 countries.",
   cover: "/projects/nyu-dc-simulator/main.webp",
+  coverSize: { width: 1523, height: 784 },
   coverAlt:
     "NYU DC Simulator: a character in a purple jacket stands outside the glass entrance of NYU Washington, DC at night, with a minimap in the corner",
   intro: [

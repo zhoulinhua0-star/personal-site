@@ -27,6 +27,9 @@ type Article = {
   date: string;
   summary: string;
   cover: string;
+  /** The cover's pixel size when it is not 560×350, so the article page
+   *  reserves the right space before the image loads. */
+  coverSize?: { width: number; height: number };
   coverAlt: string;
   xUrl?: string;
   intro: ArticleBlock[];

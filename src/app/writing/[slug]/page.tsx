@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const INLINE = /==(.+?)==|\[(.+?)\]\((https?:\/\/[^)\s]+)\)/g;
+const INLINE = /==(.+?)==|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
 
 /** Renders ==marked text== and [links](https://…) inside a paragraph. */
 function inline(text: string) {
@@ -97,11 +97,18 @@ function Figure({ block }: { block: ArticleFigure }) {
       {block.receipt && (
         <details className={styles.receipt}>
           <summary>View the raw dashboard</summary>
-          <Image
-            src={block.receipt.src} alt={block.receipt.alt}
-            width={block.receipt.width} height={block.receipt.height}
-            sizes="(min-width: 48rem) 40rem, 92vw"
-          />
+          {/* At phone width the dashboard's text is too small to read, so the
+              image opens at full size, as the project gallery's shots do. */}
+          <a
+            href={block.receipt.src} target="_blank" rel="noopener noreferrer"
+            aria-label={`Open the full-size image in a new tab: ${block.receipt.alt}`}
+          >
+            <Image
+              src={block.receipt.src} alt={block.receipt.alt}
+              width={block.receipt.width} height={block.receipt.height}
+              sizes="(min-width: 48rem) 40rem, 92vw"
+            />
+          </a>
         </details>
       )}
     </figure>
@@ -196,7 +203,8 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             </div>
             <Image
-              src={article.cover} alt={article.coverAlt} width={560} height={350}
+              src={article.cover} alt={article.coverAlt}
+              width={article.coverSize?.width ?? 560} height={article.coverSize?.height ?? 350}
               loading="eager" fetchPriority="high" className="w-full rounded-md shadow-shot"
             />
           </header>

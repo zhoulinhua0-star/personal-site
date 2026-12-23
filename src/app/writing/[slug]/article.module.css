@@ -134,7 +134,7 @@
 .contents li a:is(:hover, :focus-visible) { color: var(--color-accent); }
 
 /* — Inline marks and links ———————————————————————————————————————— */
-.prose p a {
+.prose :is(p, li) a {
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -205,7 +205,8 @@
   padding-top: 1.125rem;
 }
 
-.lists ul {
+/* `.prose` outranks a bare `.lists` rule, and would space these as body copy. */
+.prose .lists ul {
   margin-top: 0.5rem;
   padding: 0;
   list-style: none;
@@ -279,6 +280,8 @@
 
 .receipt[open] summary::before { content: "−"; }
 .receipt summary:hover { color: var(--color-accent); }
+
+.receipt a { display: block; }
 
 .receipt img {
   width: 100%;
