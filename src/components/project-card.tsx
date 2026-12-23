@@ -115,6 +115,13 @@ export function ProjectCard({ project, index, preview = false }: { project: Proj
                 <span className="sr-only">— {project.title}</span>
               </a>
             ) : null}
+            {project.noteUrl ? (
+              <Link className="group inline-flex items-center gap-2 text-body-xs text-ink-2 hover:text-ink" href={project.noteUrl}>
+                <span className="link-underline">Read the note</span>
+                <span aria-hidden="true">→</span>
+                <span className="sr-only">— {project.title}</span>
+              </Link>
+            ) : null}
             {project.githubUrl ? (
               <a
                 className="group inline-flex items-center gap-2 text-body-xs text-ink-2 hover:text-ink"
